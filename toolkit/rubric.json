@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "name": {
+    "zh-TW": "獨立產品驗收評分規則",
+    "en": "Independent product acceptance rubric"
+  },
+  "maximum_score": 100,
+  "categories": [
+    {
+      "id": "core",
+      "weight": 35,
+      "label": { "zh-TW": "核心功能正確性與完整性", "en": "Core correctness and completeness" },
+      "evaluate": { "zh-TW": "正常核心入口、完整流程、跨角色或成員協作和可完成性", "en": "Normal core entry points, end-to-end journeys, cross-role or member collaboration, and completion" }
+    },
+    {
+      "id": "data",
+      "weight": 20,
+      "label": { "zh-TW": "資料準確性及計算可靠性", "en": "Data and calculation reliability" },
+      "evaluate": { "zh-TW": "金額、規則、狀態、同步、競爭與資料不變條件", "en": "Amounts, rules, state, synchronization, races, and data invariants" }
+    },
+    {
+      "id": "ui_ux",
+      "weight": 20,
+      "label": { "zh-TW": "UI 美感與 UX 直覺性", "en": "UI quality and UX intuitiveness" },
+      "evaluate": { "zh-TW": "品牌一致性、視覺層次、流程清楚、可操作與無障礙", "en": "Brand consistency, visual hierarchy, clear journeys, usability, and accessibility" }
+    },
+    {
+      "id": "mobile_stability",
+      "weight": 15,
+      "label": { "zh-TW": "手機適配、穩定性與異常處理", "en": "Mobile fit, stability, and error handling" },
+      "evaluate": { "zh-TW": "視窗尺寸、弱網、離線、重整、錯誤輸入和重試", "en": "Viewports, weak connectivity, offline use, refresh, invalid input, and retries" }
+    },
+    {
+      "id": "privacy_safety",
+      "weight": 10,
+      "label": { "zh-TW": "資料安全與隱私", "en": "Data safety and privacy" },
+      "evaluate": { "zh-TW": "權限、同意、隔離、撤銷、備份和安全資料處理", "en": "Permissions, consent, isolation, revocation, backup, and safe data handling" }
+    }
+  ],
+  "severity": {
+    "P0": {
+      "zh-TW": "重大危害或核心流程無法完成，例如資料遺失、隱私外洩、重大錯誤金額或定位失真。立即阻斷發布。",
+      "en": "Critical harm or an unusable core flow, such as data loss, privacy exposure, materially wrong amounts or location. Immediate release blocker."
+    },
+    "P1": {
+      "zh-TW": "影響重要功能、可信度、資料一致性或日常核心操作的高嚴重度缺陷。修正及複驗前不得通過發布門檻。",
+      "en": "High-severity issue affecting an important feature, trust, data consistency, or routine core operation. Blocks acceptance until fixed and independently retested."
+    },
+    "P2": {
+      "zh-TW": "有感的次要功能或易用性缺陷，具合理替代方式且核心結果不受破壞。記錄影響與優先級。",
+      "en": "Material secondary-feature or usability issue with a reasonable workaround and intact core results. Record impact and priority."
+    },
+    "P3": {
+      "zh-TW": "低影響的文案、視覺或操作細節問題。可排入後續改善。",
+      "en": "Low-impact copy, visual, or interaction polish issue. May be scheduled for a later improvement."
+    }
+  },
+  "case_status": ["pass", "fail", "blocked", "untested"],
+  "release_gate": {
+    "minimum_independent_score": 91,
+    "maximum_unresolved_P0": 0,
+    "maximum_unresolved_P1": 0,
+    "mandatory_core_cases_require_pass_evidence": true,
+    "human_final_acceptance_required": true,
+    "logic": "All conditions must hold for the same candidate."
+  },
+  "evidence_requirements": {
+    "required_run_fields": ["candidate", "entry_point", "date", "environment", "reviewer_role", "scope"],
+    "required_case_fields": ["case_id", "mandatory", "initial_state", "steps", "expected_result", "actual_result", "status", "evidence"],
+    "required_finding_fields": ["finding_id", "severity", "impact", "reproduction", "expected_result", "actual_result", "evidence", "fix_candidate", "independent_retest_status"],
+    "required_score_fields": ["category_scores", "deduction_reasons", "total", "untested_scope", "unresolved_findings", "release_gate_result"],
+    "verification_levels": ["automated_or_isolated", "local_or_public_browser", "physical_device", "real_user_or_targeted_security"],
+    "rules": {
+      "zh-TW": [
+        "獨立評測者須與候選版本實作者分開，且不得修改受評產品。",
+        "每項分數介於零與該項權重之間，總分為各項之和。",
+        "以可重現證據評分；未測、阻塞及失敗案例不計為通過，未取得證據的分數不予計入。",
+        "每輪版本與證據須相符。獨立複驗原缺陷及相關回歸後，方可關閉缺陷。",
+        "使用經授權的合成測試資料，公開證據前去識別。"
+      ],
+      "en": [
+        "The independent reviewer must be separate from the candidate's implementer and must not edit the reviewed product.",
+        "Each category score is between zero and its weight; the total is the sum of the category scores.",
+        "Score reproducible evidence. Untested, blocked, and failed cases do not count as passed; do not award unsupported points.",
+        "Match each round's evidence to the candidate. Close a defect only after independent retesting of the original case and related regressions.",
+        "Use authorized synthetic fixtures and de-identify public evidence."
+      ]
+    }
+  }
+}

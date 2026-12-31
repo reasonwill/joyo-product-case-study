@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "record_id": null,
+    "product": null,
+    "candidate": null,
+    "asset_version": null,
+    "entry_point": null,
+    "date": null,
+    "time_zone": null,
+    "reviewer_role": null,
+    "reviewer": null,
+    "independence_statement": null,
+    "environment": {
+      "verification_level": null,
+      "os": null,
+      "browser": null,
+      "device": null,
+      "viewport": null,
+      "network_conditions": null
+    },
+    "scope": [],
+    "synthetic_fixtures": [],
+    "limitations": [],
+    "previous_record": null,
+    "candidate_for_retest": null
+  },
+  "case_template": {
+    "case_id": null,
+    "mandatory": null,
+    "category": null,
+    "initial_state": null,
+    "steps": [],
+    "expected_result": null,
+    "actual_result": null,
+    "status": "untested",
+    "evidence": []
+  },
+  "cases": [],
+  "finding_template": {
+    "finding_id": null,
+    "case_id": null,
+    "severity": null,
+    "impact": null,
+    "reproduction": [],
+    "expected_result": null,
+    "actual_result": null,
+    "evidence": [],
+    "fix_candidate": null,
+    "developer_regression_status": "untested",
+    "developer_regression_evidence": [],
+    "independent_retest_candidate": null,
+    "independent_retest_status": "untested",
+    "independent_retest_evidence": [],
+    "resolution_status": null
+  },
+  "findings": [],
+  "independent_score": {
+    "candidate": null,
+    "category_scores": {
+      "core": null,
+      "data": null,
+      "ui_ux": null,
+      "mobile_stability": null,
+      "privacy_safety": null
+    },
+    "deduction_reasons": {
+      "core": [],
+      "data": [],
+      "ui_ux": [],
+      "mobile_stability": [],
+      "privacy_safety": []
+    },
+    "category_evidence": {
+      "core": [],
+      "data": [],
+      "ui_ux": [],
+      "mobile_stability": [],
+      "privacy_safety": []
+    },
+    "total": null,
+    "unresolved_findings": {
+      "P0": null,
+      "P1": null,
+      "P2": null,
+      "P3": null
+    },
+    "mandatory_core_cases_all_pass": null,
+    "untested_scope": [],
+    "release_gate_result": "pending"
+  },
+  "human_final_acceptance": "pending",
+  "next_steps": []
+}
