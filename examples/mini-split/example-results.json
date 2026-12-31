@@ -1,0 +1,386 @@
+{
+  "scope": "Fictional local whole-unit split function and output contract only. No mobile, visual UI, production privacy or infrastructure coverage.",
+  "weights": {
+    "core": 35,
+    "data": 20,
+    "outputClarity": 20,
+    "stability": 15,
+    "dataMinimization": 10
+  },
+  "gate": {
+    "minimum": 91,
+    "blocking": [
+      "P0",
+      "P1"
+    ]
+  },
+  "before": {
+    "name": "baseline",
+    "score": 60,
+    "scores": {
+      "core": 15,
+      "data": 10,
+      "outputClarity": 10,
+      "stability": 15,
+      "dataMinimization": 10
+    },
+    "blocking": [
+      "remainder",
+      "conservation",
+      "extra-recipient"
+    ],
+    "gatePassed": false,
+    "evidence": [
+      {
+        "id": "even",
+        "category": "core",
+        "weight": 10,
+        "expected": [
+          300,
+          300,
+          300
+        ],
+        "actual": [
+          300,
+          300,
+          300
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "remainder",
+        "category": "core",
+        "weight": 20,
+        "expected": [
+          334,
+          333,
+          333
+        ],
+        "actual": [
+          333,
+          333,
+          333
+        ],
+        "status": "fail",
+        "severity": "P0"
+      },
+      {
+        "id": "single",
+        "category": "core",
+        "weight": 5,
+        "expected": [
+          123
+        ],
+        "actual": [
+          123
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "conservation",
+        "category": "data",
+        "weight": 10,
+        "expected": [
+          0,
+          1,
+          2,
+          1000,
+          1001
+        ],
+        "actual": [
+          0,
+          0,
+          0,
+          999,
+          999
+        ],
+        "status": "fail",
+        "severity": "P0"
+      },
+      {
+        "id": "whole-and-fair",
+        "category": "data",
+        "weight": 10,
+        "expected": true,
+        "actual": true,
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "receipt-labels",
+        "category": "outputClarity",
+        "weight": 10,
+        "expected": {
+          "currency": "TWD",
+          "total": 1000,
+          "names": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "actual": {
+          "currency": "TWD",
+          "total": 1000,
+          "names": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "extra-recipient",
+        "category": "outputClarity",
+        "weight": 10,
+        "expected": [
+          {
+            "name": "A",
+            "units": 1
+          }
+        ],
+        "actual": [],
+        "status": "fail",
+        "severity": "P1"
+      },
+      {
+        "id": "invalid-input",
+        "category": "stability",
+        "weight": 10,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "deterministic-no-mutation",
+        "category": "stability",
+        "weight": 5,
+        "expected": true,
+        "actual": true,
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "minimal-output",
+        "category": "dataMinimization",
+        "weight": 10,
+        "expected": [
+          "currency",
+          "extraUnits",
+          "shares",
+          "total"
+        ],
+        "actual": [
+          "currency",
+          "extraUnits",
+          "shares",
+          "total"
+        ],
+        "status": "pass",
+        "severity": null
+      }
+    ]
+  },
+  "after": {
+    "name": "fixed",
+    "score": 100,
+    "scores": {
+      "core": 35,
+      "data": 20,
+      "outputClarity": 20,
+      "stability": 15,
+      "dataMinimization": 10
+    },
+    "blocking": [],
+    "gatePassed": true,
+    "evidence": [
+      {
+        "id": "even",
+        "category": "core",
+        "weight": 10,
+        "expected": [
+          300,
+          300,
+          300
+        ],
+        "actual": [
+          300,
+          300,
+          300
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "remainder",
+        "category": "core",
+        "weight": 20,
+        "expected": [
+          334,
+          333,
+          333
+        ],
+        "actual": [
+          334,
+          333,
+          333
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "single",
+        "category": "core",
+        "weight": 5,
+        "expected": [
+          123
+        ],
+        "actual": [
+          123
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "conservation",
+        "category": "data",
+        "weight": 10,
+        "expected": [
+          0,
+          1,
+          2,
+          1000,
+          1001
+        ],
+        "actual": [
+          0,
+          1,
+          2,
+          1000,
+          1001
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "whole-and-fair",
+        "category": "data",
+        "weight": 10,
+        "expected": true,
+        "actual": true,
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "receipt-labels",
+        "category": "outputClarity",
+        "weight": 10,
+        "expected": {
+          "currency": "TWD",
+          "total": 1000,
+          "names": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "actual": {
+          "currency": "TWD",
+          "total": 1000,
+          "names": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "extra-recipient",
+        "category": "outputClarity",
+        "weight": 10,
+        "expected": [
+          {
+            "name": "A",
+            "units": 1
+          }
+        ],
+        "actual": [
+          {
+            "name": "A",
+            "units": 1
+          }
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "invalid-input",
+        "category": "stability",
+        "weight": 10,
+        "expected": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "deterministic-no-mutation",
+        "category": "stability",
+        "weight": 5,
+        "expected": true,
+        "actual": true,
+        "status": "pass",
+        "severity": null
+      },
+      {
+        "id": "minimal-output",
+        "category": "dataMinimization",
+        "weight": 10,
+        "expected": [
+          "currency",
+          "extraUnits",
+          "shares",
+          "total"
+        ],
+        "actual": [
+          "currency",
+          "extraUnits",
+          "shares",
+          "total"
+        ],
+        "status": "pass",
+        "severity": null
+      }
+    ]
+  }
+}
